@@ -1,0 +1,39 @@
+from src.storage import load_games, save_games
+from src.launcher import launch_game
+
+def main():
+    games = load_games()
+    while True:
+        print("\n=== GameHub ===")
+        print("1. Показать библиотеку игр")
+        print("2. Добавить игру")
+        print("3. Запустить игру")
+        print("0. Выход")
+        choice = input("Выберите действие: ")
+
+        if choice == "1":
+            if not games:
+                print("Библиотека пуста.")
+            for i, game in enumerate(games, start=1):
+                print(f"{i}. {game['title']} ({game['path']})")
+
+        elif choice == "2":
+            title = input("Название игры: ")
+            path = input("Путь к exe-файлу: ")
+            games.append({"title": title, "path": path})
+            save_games(games)
+            print("Игра добавлена.")
+
+        elif choice == "3":
+            num = int(input("Введите номер игры: ")) - 1
+            if 0 <= num < len(games):
+                print(launch_game(games[num]["path"]))
+            else:
+                print("Неверный номер.")
+
+        elif choice == "0":
+            break
+
+
+if __name__ == "__main__":
+    main()
